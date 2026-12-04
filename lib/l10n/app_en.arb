@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appTitle": "Book Lending",
+  "login": "Log in",
+  "register": "Register",
+  "logout": "Log out",
+  "phoneNumber": "Phone number",
+  "password": "Password",
+  "language": "Language"
+}

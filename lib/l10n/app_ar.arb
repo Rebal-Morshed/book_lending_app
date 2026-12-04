@@ -1,0 +1,10 @@
+{
+  "@@locale": "ar",
+  "appTitle": "استعارة الكتب",
+  "login": "تسجيل الدخول",
+  "register": "إنشاء حساب",
+  "logout": "تسجيل الخروج",
+  "phoneNumber": "رقم الموبايل",
+  "password": "كلمة المرور",
+  "language": "اللغة"
+}
