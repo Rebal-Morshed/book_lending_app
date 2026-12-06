@@ -29,4 +29,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get language => 'اللغة';
+
+  @override
+  String get welcomeBack => 'أهلاً بعودتك';
+
+  @override
+  String get noAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get invalidPhone => 'أدخل رقم موبايل صحيح (مثال: 0912345678)';
+
+  @override
+  String get passwordTooShort => 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+
+  @override
+  String get invalidCredentials => 'رقم الموبايل أو كلمة المرور غير صحيحة';
+
+  @override
+  String get phoneTaken => 'رقم الموبايل مسجل مسبقاً';
+
+  @override
+  String get networkError => 'مشكلة في الاتصال، حاول مرة أخرى';
 }

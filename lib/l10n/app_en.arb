@@ -6,5 +6,13 @@
   "logout": "Log out",
   "phoneNumber": "Phone number",
   "password": "Password",
-  "language": "Language"
+  "language": "Language",
+  "welcomeBack": "Welcome back",
+  "noAccount": "Don't have an account?",
+  "fieldRequired": "This field is required",
+  "invalidPhone": "Enter a valid phone number (e.g. 0912345678)",
+  "passwordTooShort": "Password must be at least 6 characters",
+  "invalidCredentials": "Incorrect phone number or password",
+  "phoneTaken": "This phone number is already registered",
+  "networkError": "Connection problem, please try again"
 }

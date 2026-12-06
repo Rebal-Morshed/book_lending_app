@@ -29,4 +29,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get noAccount => 'Don\'t have an account?';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number (e.g. 0912345678)';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 6 characters';
+
+  @override
+  String get invalidCredentials => 'Incorrect phone number or password';
+
+  @override
+  String get phoneTaken => 'This phone number is already registered';
+
+  @override
+  String get networkError => 'Connection problem, please try again';
 }
