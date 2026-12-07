@@ -25,6 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneNumber => 'Phone number';
 
   @override
+  String get fullName => 'Full name';
+
+  @override
   String get password => 'Password';
 
   @override

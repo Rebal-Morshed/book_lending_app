@@ -4,6 +4,7 @@
   "login": "تسجيل الدخول",
   "register": "إنشاء حساب",
   "logout": "تسجيل الخروج",
+  "fullName": "الاسم الكامل",
   "phoneNumber": "رقم الموبايل",
   "password": "كلمة المرور",
   "language": "اللغة",

@@ -25,6 +25,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneNumber => 'رقم الموبايل';
 
   @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
   String get password => 'كلمة المرور';
 
   @override
