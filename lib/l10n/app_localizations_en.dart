@@ -34,6 +34,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get joinLibrary => 'Join our library';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get registrationPasswordTooShort =>
+      'Password must be at least 8 characters';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get haveAccount => 'Already have an account?';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
   String get welcomeBack => 'Welcome back';
 
   @override

@@ -34,6 +34,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get joinLibrary => 'انضم إلى مكتبتنا';
+
+  @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get lastName => 'الكنية';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get registrationPasswordTooShort =>
+      'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get haveAccount => 'لديك حساب؟';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
   String get welcomeBack => 'أهلاً بعودتك';
 
   @override
