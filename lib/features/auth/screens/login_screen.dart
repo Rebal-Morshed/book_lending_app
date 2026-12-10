@@ -75,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
             AuthPasswordField(
               controller: _passwordController,
               label: l10n.password,
-              validator: (value) => Validators.password(l10n, value),
+              validator: (value) => value == null || value.isEmpty ? l10n.fieldRequired : null,
             ),
             const SizedBox(height: 24),
             AuthSubmitButton(

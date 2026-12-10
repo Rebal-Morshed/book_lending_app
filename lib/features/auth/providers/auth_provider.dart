@@ -7,7 +7,7 @@ import 'package:book_lending_app/features/auth/services/auth_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   final AuthService _service;
-  final SessionStorage _storage;
+  final SessionStorage? _storage;
 
   AuthProvider(this._service, this._storage);
 
@@ -22,7 +22,7 @@ class AuthProvider extends ChangeNotifier {
   AuthError? get error => _error;
 
   Future<void> init() async {
-    _user = await _storage.read();
+    _user = await _storage?.read();
   }
 
   Future<bool> login({required String phone, required String password}) {
@@ -40,7 +40,7 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> logout() async {
-    await _storage.clear();
+    await _storage?.clear();
     _user = null;
     notifyListeners();
   }
@@ -51,7 +51,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
     try {
       final user = await action();
-      await _storage.save(user);
+      await _storage?.save(user);
       _user = user;
       return true;
     } on AuthException catch (e) {
