@@ -248,6 +248,30 @@ abstract class AppLocalizations {
   /// **'This phone number is already registered'**
   String get phoneTaken;
 
+  /// No description provided for @registrationSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. You can now log in.'**
+  String get registrationSuccess;
+
+  /// No description provided for @invalidRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your registration details and try again.'**
+  String get invalidRegistration;
+
+  /// No description provided for @sessionRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify your session. Try again or log in.'**
+  String get sessionRestoreFailed;
+
+  /// No description provided for @retrySession.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry session check'**
+  String get retrySession;
+
   /// No description provided for @networkError.
   ///
   /// In en, this message translates to:

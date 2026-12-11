@@ -25,5 +25,9 @@
   "passwordTooShort": "Password must be at least 6 characters",
   "invalidCredentials": "Incorrect phone number or password",
   "phoneTaken": "This phone number is already registered",
+  "registrationSuccess": "Account created. You can now log in.",
+  "invalidRegistration": "Check your registration details and try again.",
+  "sessionRestoreFailed": "Could not verify your session. Try again or log in.",
+  "retrySession": "Retry session check",
   "networkError": "Connection problem, please try again"
 }

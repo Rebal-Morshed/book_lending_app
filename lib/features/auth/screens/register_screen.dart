@@ -35,23 +35,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _submit() async {
-    final auth = context.read<AuthProvider>();
-    if (auth.isLoading || !_formKey.currentState!.validate()) return;
+  final auth = context.read<AuthProvider>();
+  if (auth.isLoading || !_formKey.currentState!.validate()) return;
 
-    final firstName = _firstNameController.text.trim();
-    final lastName = _lastNameController.text.trim();
-    final success = await auth.register(
-      name: '$firstName $lastName',
-      phone: _phoneController.text.trim(),
-      password: _passwordController.text,
-    );
+  final success = await auth.register(
+    firstName: _firstNameController.text.trim(),
+    lastName: _lastNameController.text.trim(),
+    phone: _phoneController.text.trim(),
+    password: _passwordController.text,
+    passwordConfirmation: _confirmationController.text,
+  );
 
-    if (!mounted || success) return;
+  if (!mounted) return;
 
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(authErrorText(l10n, auth.error))));
-  }
+  final l10n = AppLocalizations.of(context)!;
+  final message = success
+      ? l10n.registrationSuccess
+      : authErrorText(l10n, auth.error);
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
+  );
+
+  if (success) context.go(AppRoutes.login);
+}
 
   @override
   Widget build(BuildContext context) {

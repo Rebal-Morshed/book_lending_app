@@ -47,7 +47,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isLoading = context.watch<AuthProvider>().isLoading;
+    final auth = context.watch<AuthProvider>();
+    final isLoading = auth.isLoading;
 
     return AuthFormLayout(
       title: l10n.login,
@@ -57,6 +58,14 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (auth.sessionCheckFailed) ...[
+              Text(l10n.sessionRestoreFailed, textAlign: TextAlign.center),
+              TextButton(
+                onPressed: isLoading ? null : auth.init,
+                child: Text(l10n.retrySession),
+              ),
+              const SizedBox(height: 12),
+            ],
             TextFormField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
@@ -75,7 +84,8 @@ class _LoginScreenState extends State<LoginScreen> {
             AuthPasswordField(
               controller: _passwordController,
               label: l10n.password,
-              validator: (value) => value == null || value.isEmpty ? l10n.fieldRequired : null,
+              validator: (value) =>
+                  value == null || value.isEmpty ? l10n.fieldRequired : null,
             ),
             const SizedBox(height: 24),
             AuthSubmitButton(

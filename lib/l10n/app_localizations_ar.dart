@@ -86,5 +86,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneTaken => 'رقم الموبايل مسجل مسبقاً';
 
   @override
+  String get registrationSuccess => 'تم إنشاء الحساب. يمكنك تسجيل الدخول الآن.';
+
+  @override
+  String get invalidRegistration => 'راجع بيانات إنشاء الحساب وحاول مرة أخرى.';
+
+  @override
+  String get sessionRestoreFailed =>
+      'تعذّر التحقق من الجلسة. حاول مرة أخرى أو سجّل الدخول.';
+
+  @override
+  String get retrySession => 'أعد التحقق من الجلسة';
+
+  @override
   String get networkError => 'مشكلة في الاتصال، حاول مرة أخرى';
 }

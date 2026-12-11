@@ -86,5 +86,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneTaken => 'This phone number is already registered';
 
   @override
+  String get registrationSuccess => 'Account created. You can now log in.';
+
+  @override
+  String get invalidRegistration =>
+      'Check your registration details and try again.';
+
+  @override
+  String get sessionRestoreFailed =>
+      'Could not verify your session. Try again or log in.';
+
+  @override
+  String get retrySession => 'Retry session check';
+
+  @override
   String get networkError => 'Connection problem, please try again';
 }

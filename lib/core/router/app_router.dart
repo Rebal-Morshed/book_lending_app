@@ -13,7 +13,7 @@ GoRoute _placeholder(String path, String title) => GoRoute(
 
 GoRouter createRouter(AuthProvider auth) {
   return GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: auth.isOwner ? AppRoutes.ownerHome : AppRoutes.home,
     refreshListenable: auth,
     redirect: (context, state) {
       final location = state.matchedLocation;
