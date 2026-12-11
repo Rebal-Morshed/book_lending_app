@@ -8,6 +8,9 @@ import 'package:book_lending_app/core/storage/session_storage.dart';
 import 'package:book_lending_app/core/theme/app_theme.dart';
 import 'package:book_lending_app/features/auth/providers/auth_provider.dart';
 import 'package:book_lending_app/features/auth/services/mock_auth_service.dart';
+import 'package:dio/dio.dart';
+import 'package:book_lending_app/features/auth/services/api_auth_service.dart';
+import 'package:book_lending_app/core/storage/secure_session_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +18,28 @@ Future<void> main() async {
   final localeProvider = LocaleProvider();
   await localeProvider.load();
 
-  final authProvider = AuthProvider(MockAuthService(), SessionStorage());
+  const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
+  final mockAuth = MockAuthService();
+
+  final authService = apiBaseUrl.isEmpty
+      ? mockAuth
+      : ApiAuthService(
+          Dio(
+            BaseOptions(
+              baseUrl: apiBaseUrl,
+              connectTimeout: const Duration(seconds: 5),
+              receiveTimeout: const Duration(seconds: 10),
+              contentType: Headers.jsonContentType,
+              headers: {'Accept': Headers.jsonContentType},
+            ),
+          ),
+        );
+
+  final authProvider = AuthProvider(
+    authService,
+    apiBaseUrl.isEmpty ? SessionStorage() : SecureSessionStorage(apiBaseUrl),
+  );
+
   await authProvider.init();
 
   final router = createRouter(authProvider);

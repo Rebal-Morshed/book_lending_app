@@ -25,10 +25,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phoneNumber => 'رقم الموبايل';
 
   @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
   String get password => 'كلمة المرور';
 
   @override
   String get language => 'اللغة';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get joinLibrary => 'انضم إلى مكتبتنا';
+
+  @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get lastName => 'الكنية';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get registrationPasswordTooShort =>
+      'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get haveAccount => 'لديك حساب؟';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
 
   @override
   String get welcomeBack => 'أهلاً بعودتك';
@@ -50,6 +84,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get phoneTaken => 'رقم الموبايل مسجل مسبقاً';
+
+  @override
+  String get registrationSuccess => 'تم إنشاء الحساب. يمكنك تسجيل الدخول الآن.';
+
+  @override
+  String get invalidRegistration => 'راجع بيانات إنشاء الحساب وحاول مرة أخرى.';
+
+  @override
+  String get sessionRestoreFailed =>
+      'تعذّر التحقق من الجلسة. حاول مرة أخرى أو سجّل الدخول.';
+
+  @override
+  String get retrySession => 'أعد التحقق من الجلسة';
 
   @override
   String get networkError => 'مشكلة في الاتصال، حاول مرة أخرى';

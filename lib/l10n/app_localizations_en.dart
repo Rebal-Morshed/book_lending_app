@@ -25,10 +25,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneNumber => 'Phone number';
 
   @override
+  String get fullName => 'Full name';
+
+  @override
   String get password => 'Password';
 
   @override
   String get language => 'Language';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get joinLibrary => 'Join our library';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get registrationPasswordTooShort =>
+      'Password must be at least 8 characters';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get haveAccount => 'Already have an account?';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
 
   @override
   String get welcomeBack => 'Welcome back';
@@ -50,6 +84,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneTaken => 'This phone number is already registered';
+
+  @override
+  String get registrationSuccess => 'Account created. You can now log in.';
+
+  @override
+  String get invalidRegistration =>
+      'Check your registration details and try again.';
+
+  @override
+  String get sessionRestoreFailed =>
+      'Could not verify your session. Try again or log in.';
+
+  @override
+  String get retrySession => 'Retry session check';
 
   @override
   String get networkError => 'Connection problem, please try again';

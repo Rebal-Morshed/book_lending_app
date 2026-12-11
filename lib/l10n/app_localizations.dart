@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'Phone number'**
   String get phoneNumber;
 
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
@@ -139,6 +145,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @joinLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Join our library'**
+  String get joinLibrary;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @registrationPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get registrationPasswordTooShort;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get haveAccount;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
 
   /// No description provided for @welcomeBack.
   ///
@@ -181,6 +247,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This phone number is already registered'**
   String get phoneTaken;
+
+  /// No description provided for @registrationSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. You can now log in.'**
+  String get registrationSuccess;
+
+  /// No description provided for @invalidRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your registration details and try again.'**
+  String get invalidRegistration;
+
+  /// No description provided for @sessionRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify your session. Try again or log in.'**
+  String get sessionRestoreFailed;
+
+  /// No description provided for @retrySession.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry session check'**
+  String get retrySession;
 
   /// No description provided for @networkError.
   ///

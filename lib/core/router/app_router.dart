@@ -4,6 +4,7 @@ import 'package:book_lending_app/features/auth/providers/auth_provider.dart';
 import 'package:book_lending_app/features/auth/screens/login_screen.dart';
 import 'package:book_lending_app/features/books/screens/home_screen.dart';
 import 'package:book_lending_app/shared/widgets/placeholder_screen.dart';
+import 'package:book_lending_app/features/auth/screens/register_screen.dart';
 
 GoRoute _placeholder(String path, String title) => GoRoute(
       path: path,
@@ -12,7 +13,7 @@ GoRoute _placeholder(String path, String title) => GoRoute(
 
 GoRouter createRouter(AuthProvider auth) {
   return GoRouter(
-    initialLocation: AppRoutes.home,
+    initialLocation: auth.isOwner ? AppRoutes.ownerHome : AppRoutes.home,
     refreshListenable: auth,
     redirect: (context, state) {
       final location = state.matchedLocation;
@@ -34,7 +35,10 @@ GoRouter createRouter(AuthProvider auth) {
         path: AppRoutes.login,
         builder: (context, state) => const LoginScreen(),
       ),
-      _placeholder(AppRoutes.register, 'Register'),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterScreen(),
+),
       _placeholder(AppRoutes.search, 'Search'),
       GoRoute(
         path: AppRoutes.bookDetails,
