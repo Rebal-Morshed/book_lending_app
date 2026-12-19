@@ -1,4 +1,3 @@
-
 import 'loan_item_model.dart';
 
 // Order lifecycle statuses
@@ -78,6 +77,9 @@ class OrderModel {
 
   final DateTime createdAt;
 
+  // Actual order return date
+  final DateTime? returnedAt;
+
   // Books included in the order
   final List<LoanItemModel> items;
 
@@ -90,6 +92,7 @@ class OrderModel {
     required this.status,
     required this.paymentStatus,
     required this.createdAt,
+    this.returnedAt,
     this.items = const [],
     int booksCount = 0,
     // ignore: prefer_initializing_formals
@@ -137,6 +140,8 @@ class OrderModel {
   OrderModel copyWith({
     OrderStatus? status,
     PaymentStatus? paymentStatus,
+    DateTime? returnedAt,
+    bool clearReturnedAt = false,
   }) {
     return OrderModel(
       id: id,
@@ -144,6 +149,12 @@ class OrderModel {
       status: status ?? this.status,
       paymentStatus: paymentStatus ?? this.paymentStatus,
       createdAt: createdAt,
+
+      // Preserve or clear the actual return date
+      returnedAt: clearReturnedAt
+          ? null
+          : returnedAt ?? this.returnedAt,
+
       items: items,
       booksCount: _booksCount,
     );

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../theme/admin_theme.dart';
@@ -9,6 +8,7 @@ import '../data/notifications_mock_data.dart';
 
 import '../screens/dashboard_screen.dart';
 import '../screens/books_screen.dart';
+import '../screens/users_screen.dart';
 import '../screens/orders_screen.dart';
 import '../screens/payments_screen.dart';
 import '../screens/reports_screen.dart';
@@ -36,8 +36,7 @@ class _AdminLayoutState extends State<AdminLayout> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
   // Shared settings and notifications
-  final _settingsData =
-      AdminSettingsData.instance;
+  final _settingsData = AdminSettingsData.instance;
 
   final _notificationData =
       NotificationsMockData.instance;
@@ -77,6 +76,11 @@ class _AdminLayoutState extends State<AdminLayout> {
 
       case AdminPage.books:
         return BooksScreen(
+          onBack: _backToOverview,
+        );
+
+      case AdminPage.users:
+        return UsersScreen(
           onBack: _backToOverview,
         );
 
@@ -125,7 +129,6 @@ class _AdminLayoutState extends State<AdminLayout> {
 
           child: Scaffold(
             key: _scaffoldKey,
-
             backgroundColor: AdminTheme.background,
 
             // Mobile navigation drawer
@@ -153,7 +156,6 @@ class _AdminLayoutState extends State<AdminLayout> {
                   if (isDesktop)
                     AdminSidebar(
                       selectedPage: _selectedPage,
-
                       onItemSelected: _onItemSelected,
                     ),
 

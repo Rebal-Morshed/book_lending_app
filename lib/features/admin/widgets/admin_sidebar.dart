@@ -51,10 +51,7 @@ class AdminSidebar extends StatelessWidget {
 
                     children: [
                       Text(
-                        _t(
-                          'Library',
-                          'المكتبة',
-                        ),
+                        _t('Library', 'المكتبة'),
 
                         style: const TextStyle(
                           color: Colors.white,
@@ -93,10 +90,7 @@ class AdminSidebar extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
 
                   child: Text(
-                    _t(
-                      'WORKSPACE',
-                      'مساحة العمل',
-                    ),
+                    _t('WORKSPACE', 'مساحة العمل'),
 
                     style: TextStyle(
                       color: Colors.white54,
@@ -120,6 +114,12 @@ class AdminSidebar extends StatelessWidget {
                 _buildNavItem(
                   icon: Icons.library_books_outlined,
                   page: AdminPage.books,
+                ),
+
+                // Users management
+                _buildNavItem(
+                  icon: Icons.people_outline_rounded,
+                  page: AdminPage.users,
                 ),
 
                 // Orders management
@@ -164,8 +164,7 @@ class AdminSidebar extends StatelessWidget {
             child: Row(
               children: [
                 const CircleAvatar(
-                  backgroundColor:
-                      AdminTheme.sidebarActive,
+                  backgroundColor: AdminTheme.sidebarActive,
 
                   child: Icon(
                     Icons.person_outline,
@@ -220,7 +219,7 @@ class AdminSidebar extends StatelessWidget {
     required IconData icon,
     required AdminPage page,
   }) {
-    final bool isSelected = selectedPage == page;
+    final isSelected = selectedPage == page;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -234,9 +233,7 @@ class AdminSidebar extends StatelessWidget {
 
         child: InkWell(
           onTap: () => onItemSelected(page),
-
           borderRadius: BorderRadius.circular(8),
-
           hoverColor: Colors.white10,
 
           child: Padding(
@@ -258,7 +255,6 @@ class AdminSidebar extends StatelessWidget {
 
                 const SizedBox(width: 12),
 
-                // Localized navigation label
                 Expanded(
                   child: Text(
                     page.sidebarLabel,

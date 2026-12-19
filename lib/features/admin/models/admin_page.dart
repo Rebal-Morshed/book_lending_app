@@ -3,6 +3,7 @@ import '../data/admin_settings_data.dart';
 enum AdminPage {
   overview,
   books,
+  users,
   orders,
   payments,
   reports,
@@ -26,6 +27,12 @@ extension AdminPageExtension on AdminPage {
         return settings.translate(
           'Books Management',
           'إدارة الكتب',
+        );
+
+      case AdminPage.users:
+        return settings.translate(
+          'Users Management',
+          'إدارة المستخدمين',
         );
 
       case AdminPage.orders:
@@ -75,6 +82,12 @@ extension AdminPageExtension on AdminPage {
         return settings.translate(
           'Books',
           'الكتب',
+        );
+
+      case AdminPage.users:
+        return settings.translate(
+          'Users',
+          'المستخدمون',
         );
 
       case AdminPage.orders:

@@ -1,4 +1,3 @@
-
 import '../models/order_model.dart';
 import '../models/loan_item_model.dart';
 
@@ -201,6 +200,27 @@ class OrdersMockData {
       return false;
     }
 
+    // Record actual return date
+    if (newStatus == OrderStatus.returned) {
+      orders[index] = currentOrder.copyWith(
+        status: newStatus,
+        returnedAt: DateTime.now(),
+      );
+
+      return true;
+    }
+
+    // Clear return date when correcting returned status
+    if (currentOrder.status == OrderStatus.returned) {
+      orders[index] = currentOrder.copyWith(
+        status: newStatus,
+        clearReturnedAt: true,
+      );
+
+      return true;
+    }
+
+    // Update other order statuses
     orders[index] = currentOrder.copyWith(
       status: newStatus,
     );
