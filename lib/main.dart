@@ -11,6 +11,9 @@ import 'package:book_lending_app/features/auth/services/mock_auth_service.dart';
 import 'package:dio/dio.dart';
 import 'package:book_lending_app/features/auth/services/api_auth_service.dart';
 import 'package:book_lending_app/core/storage/secure_session_storage.dart';
+import 'package:book_lending_app/features/cart/providers/cart_provider.dart';
+import 'package:book_lending_app/features/favorites/providers/favorites_provider.dart';
+import 'package:book_lending_app/features/orders/providers/orders_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,8 +50,11 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: localeProvider),
-        ChangeNotifierProvider.value(value: authProvider),
+      ChangeNotifierProvider.value(value: localeProvider),
+      ChangeNotifierProvider.value(value: authProvider),
+      ChangeNotifierProvider(create: (_) => CartProvider()),
+      ChangeNotifierProvider(create: (_) => FavoritesProvider(),),
+      ChangeNotifierProvider(create: (_) => OrdersProvider(),),
       ],
       child: BookLendingApp(router: router),
     ),
