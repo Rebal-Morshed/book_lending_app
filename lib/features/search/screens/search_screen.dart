@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../books/data/mock_books.dart';
 import '../../books/models/book.dart';
-import '../../books/screens/book_details_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});

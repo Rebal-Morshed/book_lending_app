@@ -1,27 +1,51 @@
 import 'package:flutter/material.dart';
 import '../models/borrow_order.dart';
-import '../../books/data/mock_books.dart';
 
 class OrdersProvider extends ChangeNotifier {
   final List<BorrowOrder> _orders = [];
 
   List<BorrowOrder> get orders => List.unmodifiable(_orders);
 
-  void addOrder(int bookId, DateTime returnDate) {
-    final book = mockBooks.firstWhere(
-      (book) => book.id == bookId,
-    );
+  int _nextOrderId = 1;
+
+  void addOrder(
+    List<BorrowOrderItem> items, {
+    required String deliveryAddress,
+  }) {
+    if (items.isEmpty) return;
 
     final order = BorrowOrder(
-      id: DateTime.now().millisecondsSinceEpoch,
-      book: book,
+      id: _nextOrderId++,
+      items: List.unmodifiable(items),
       orderDate: DateTime.now(),
-      returnDate: returnDate,
+      deliveryAddress: deliveryAddress,
       status: OrderStatus.preparing,
     );
 
     _orders.add(order);
     notifyListeners();
+  }
+
+  bool confirmReceived(int orderId) {
+    final index = _orders.indexWhere(
+      (order) => order.id == orderId,
+    );
+
+    if (index == -1) return false;
+
+    final order = _orders[index];
+    if (order.status != OrderStatus.shipped) return false;
+
+    _orders[index] = BorrowOrder(
+      id: order.id,
+      items: order.items,
+      orderDate: order.orderDate,
+      deliveryAddress: order.deliveryAddress,
+      status: OrderStatus.received,
+    );
+
+    notifyListeners();
+    return true;
   }
 
   bool cancelOrder(int orderId) {

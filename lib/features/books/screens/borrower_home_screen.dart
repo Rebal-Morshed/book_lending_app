@@ -19,6 +19,44 @@ class BorrowerHomeScreen extends StatefulWidget {
 class _BorrowerHomeScreenState extends State<BorrowerHomeScreen> {
   String selectedCategory = 'الكل';
 
+  Future<void> _confirmLogout() async {
+    final shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('تسجيل الخروج'),
+        content: const Text('هل أنت متأكد أنك تريد تسجيل الخروج من حسابك؟'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('تسجيل الخروج'),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldLogout != true || !mounted) return;
+
+    final auth = context.read<AuthProvider>();
+    final success = await auth.logout();
+
+    if (!mounted || success) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          authErrorText(
+            AppLocalizations.of(context)!,
+            auth.error,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -67,24 +105,7 @@ class _BorrowerHomeScreenState extends State<BorrowerHomeScreen> {
     IconButton(
       icon: const Icon(Icons.logout),
       tooltip: l10n.logout,
-      onPressed: auth.isLoading
-          ? null
-          : () async {
-              final success = await auth.logout();
-
-              if (!context.mounted || success) return;
-
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    authErrorText(
-                      AppLocalizations.of(context)!,
-                      auth.error,
-                    ),
-                  ),
-                ),
-              );
-            },
+      onPressed: auth.isLoading ? null : _confirmLogout,
     ),
   ],
 ),
@@ -92,39 +113,6 @@ class _BorrowerHomeScreenState extends State<BorrowerHomeScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            'أهلاً ${auth.user?.name ?? ''} 👋',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-          ),
-
-          const SizedBox(height: 6),
-
-          Text(
-            'اكتشف كتابك القادم',
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-
-          const SizedBox(height: 20),
-
-          TextField(
-            readOnly: true,
-            onTap: () => context.push(AppRoutes.search),
-            decoration: InputDecoration(
-              hintText: 'ابحث عن كتاب أو تصنيف...',
-              prefixIcon: const Icon(Icons.search),
-              suffixIcon: const Icon(Icons.tune),
-              filled: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide.none,
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 24),
-
           Text(
             'التصنيفات',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -151,6 +139,23 @@ class _BorrowerHomeScreenState extends State<BorrowerHomeScreen> {
                   },
                 );
               },
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          TextField(
+            readOnly: true,
+            onTap: () => context.push(AppRoutes.search),
+            decoration: InputDecoration(
+              hintText: 'ابحث عن كتاب أو تصنيف...',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: const Icon(Icons.tune),
+              filled: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide.none,
+              ),
             ),
           ),
 
