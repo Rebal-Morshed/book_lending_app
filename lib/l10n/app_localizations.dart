@@ -404,6 +404,12 @@ abstract class AppLocalizations {
   /// **'Check the details and try again.'**
   String get invalidPasswordReset;
 
+  /// No description provided for @passwordResetCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the number is linked to an account with a verified email, the verification code will be sent there.'**
+  String get passwordResetCodeHint;
+
   /// No description provided for @passwordResetSuccess.
   ///
   /// In en, this message translates to:

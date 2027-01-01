@@ -149,7 +149,11 @@ class _OtpScreenState extends State<OtpScreen> {
     if (result == OtpResendOutcome.sent) {
       _otp.clear();
       setState(_startChallenge);
-      _showMessage(l10n.otpEmailHint);
+      _showMessage(
+        widget.resettingPassword
+            ? l10n.passwordResetCodeHint
+            : l10n.otpEmailHint,
+      );
       return;
     }
 
@@ -174,7 +178,9 @@ class _OtpScreenState extends State<OtpScreen> {
 
     return AuthFormLayout(
       title: widget.resettingPassword ? l10n.resetPassword : l10n.verifyEmail,
-      subtitle: l10n.otpEmailHint,
+      subtitle: widget.resettingPassword
+          ? l10n.passwordResetCodeHint
+          : l10n.otpEmailHint,
       child: Form(
         key: _formKey,
         child: Column(

@@ -65,5 +65,6 @@
   "resetPassword": "Reset password",
   "newPassword": "New password",
   "invalidPasswordReset": "Check the details and try again.",
+  "passwordResetCodeHint": "If the number is linked to an account with a verified email, the verification code will be sent there.",
   "passwordResetSuccess": "Password changed. Log in with your new password."
 }

@@ -169,6 +169,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidPasswordReset => 'راجع البيانات وحاول مرة أخرى.';
 
   @override
+  String get passwordResetCodeHint =>
+      'إذا كان الرقم مرتبطًا بحساب فيه بريد إلكتروني موثّق، سيتم إرسال رمز التحقق إليه.';
+
+  @override
   String get passwordResetSuccess =>
       'تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.';
 }

@@ -172,6 +172,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidPasswordReset => 'Check the details and try again.';
 
   @override
+  String get passwordResetCodeHint =>
+      'If the number is linked to an account with a verified email, the verification code will be sent there.';
+
+  @override
   String get passwordResetSuccess =>
       'Password changed. Log in with your new password.';
 }
