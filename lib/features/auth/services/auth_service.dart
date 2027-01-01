@@ -2,11 +2,27 @@
 
 import 'package:book_lending_app/features/auth/models/app_user.dart';
 
-enum AuthError { invalidCredentials, phoneTaken, invalidRegistration, network }
+import 'package:book_lending_app/features/auth/models/registration_details.dart';
+
+enum RegistrationOutcome { created, otpRequired }
+
+enum AuthError {
+  invalidCredentials,
+  phoneTaken,
+  emailTaken,
+  invalidRegistration,
+  invalidOtp,
+  expiredOtp,
+  otpAttemptLimit,
+  otpRateLimited,
+  invalidPasswordReset,
+  network,
+}
 
 class AuthException implements Exception {
   final AuthError error;
-  const AuthException(this.error);
+  final Duration? retryAfter;
+  const AuthException(this.error, {this.retryAfter});
 }
 
 abstract class AuthService {
@@ -16,10 +32,16 @@ abstract class AuthService {
 
   Future<void> logout(String token);
 
-  Future<void> register({
-    required String firstName,
-    required String lastName,
+  Future<RegistrationOutcome> register(
+    RegistrationDetails details, {
+    String? otp,
+  });
+
+  Future<void> forgotPassword(String phone);
+
+  Future<void> resetPassword({
     required String phone,
+    required String otp,
     required String password,
     required String passwordConfirmation,
   });

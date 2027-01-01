@@ -101,4 +101,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get networkError => 'Connection problem, please try again';
+
+  @override
+  String get optionalEmail => 'Email (optional)';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get emailTaken => 'This email address is already registered.';
+
+  @override
+  String get verifyEmail => 'Verify your email';
+
+  @override
+  String get otpEmailHint => 'Check your email for the verification code.';
+
+  @override
+  String get otpCode => 'Verification code';
+
+  @override
+  String get otpSixDigits => 'Enter all 6 digits.';
+
+  @override
+  String get verifyCode => 'Verify code';
+
+  @override
+  String get invalidOtp => 'The code was rejected. Check it and try again.';
+
+  @override
+  String get expiredOtp => 'This code has expired. Request a new one.';
+
+  @override
+  String get otpAttemptLimit =>
+      'You have reached the attempt limit. Request a new code.';
+
+  @override
+  String get otpRateLimited => 'Please wait before requesting another code.';
+
+  @override
+  String otpExpiresIn(String time) {
+    return 'Code expires in $time';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendIn(String time) {
+    return 'Resend in $time';
+  }
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get recoveryPhoneHint =>
+      'Enter the mobile number linked to your account.';
+
+  @override
+  String get sendCode => 'Send verification code';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get invalidPasswordReset => 'Check the details and try again.';
+
+  @override
+  String get passwordResetSuccess =>
+      'Password changed. Log in with your new password.';
 }
