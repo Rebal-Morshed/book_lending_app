@@ -29,5 +29,41 @@
   "invalidRegistration": "Check your registration details and try again.",
   "sessionRestoreFailed": "Could not verify your session. Try again or log in.",
   "retrySession": "Retry session check",
-  "networkError": "Connection problem, please try again"
+  "networkError": "Connection problem, please try again",
+  "optionalEmail": "Email (optional)",
+  "invalidEmail": "Enter a valid email address.",
+  "emailTaken": "This email address is already registered.",
+  "verifyEmail": "Verify your email",
+  "otpEmailHint": "Check your email for the verification code.",
+  "otpCode": "Verification code",
+  "otpSixDigits": "Enter all 6 digits.",
+  "verifyCode": "Verify code",
+  "invalidOtp": "The code was rejected. Check it and try again.",
+  "expiredOtp": "This code has expired. Request a new one.",
+  "otpAttemptLimit": "You have reached the attempt limit. Request a new code.",
+  "otpRateLimited": "Please wait before requesting another code.",
+  "otpExpiresIn": "Code expires in {time}",
+  "@otpExpiresIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "resendIn": "Resend in {time}",
+  "@resendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotPassword": "Forgot password?",
+  "recoveryPhoneHint": "Enter the mobile number linked to your account.",
+  "sendCode": "Send verification code",
+  "resetPassword": "Reset password",
+  "newPassword": "New password",
+  "invalidPasswordReset": "Check the details and try again.",
+  "passwordResetSuccess": "Password changed. Log in with your new password."
 }

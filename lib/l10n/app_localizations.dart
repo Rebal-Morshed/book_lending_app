@@ -277,6 +277,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connection problem, please try again'**
   String get networkError;
+
+  /// No description provided for @optionalEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get optionalEmail;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get invalidEmail;
+
+  /// No description provided for @emailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email address is already registered.'**
+  String get emailTaken;
+
+  /// No description provided for @verifyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get verifyEmail;
+
+  /// No description provided for @otpEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email for the verification code.'**
+  String get otpEmailHint;
+
+  /// No description provided for @otpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get otpCode;
+
+  /// No description provided for @otpSixDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 6 digits.'**
+  String get otpSixDigits;
+
+  /// No description provided for @verifyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify code'**
+  String get verifyCode;
+
+  /// No description provided for @invalidOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'The code was rejected. Check it and try again.'**
+  String get invalidOtp;
+
+  /// No description provided for @expiredOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Request a new one.'**
+  String get expiredOtp;
+
+  /// No description provided for @otpAttemptLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the attempt limit. Request a new code.'**
+  String get otpAttemptLimit;
+
+  /// No description provided for @otpRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait before requesting another code.'**
+  String get otpRateLimited;
+
+  /// No description provided for @otpExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Code expires in {time}'**
+  String otpExpiresIn(String time);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {time}'**
+  String resendIn(String time);
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @recoveryPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the mobile number linked to your account.'**
+  String get recoveryPhoneHint;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send verification code'**
+  String get sendCode;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @invalidPasswordReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the details and try again.'**
+  String get invalidPasswordReset;
+
+  /// No description provided for @passwordResetSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Log in with your new password.'**
+  String get passwordResetSuccess;
 }
 
 class _AppLocalizationsDelegate

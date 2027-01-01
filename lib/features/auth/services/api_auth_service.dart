@@ -1,4 +1,5 @@
 import 'package:book_lending_app/features/auth/models/app_user.dart';
+import 'package:book_lending_app/features/auth/models/registration_details.dart';
 import 'package:book_lending_app/features/auth/services/auth_service.dart';
 import 'package:dio/dio.dart';
 
@@ -109,43 +110,118 @@ class ApiAuthService implements AuthService {
   }
 
   @override
-  Future<void> register({
-    required String firstName,
-    required String lastName,
-    required String phone,
-    required String password,
-    required String passwordConfirmation,
+  Future<RegistrationOutcome> register(
+    RegistrationDetails details, {
+    String? otp,
   }) async {
+    final email = details.email;
     try {
-      final response = await _dio.post<Map<String, dynamic>>(
+      final response = await _dio.post<void>(
         '/api/register',
         data: {
-          'first_name': firstName,
-          'last_name': lastName,
-          'phone': phone,
-          'password': password,
-          'password_confirmation': passwordConfirmation,
+          'first_name': details.firstName,
+          'last_name': details.lastName,
+          'phone': details.phone,
+          'password': details.password,
+          'password_confirmation': details.passwordConfirmation,
+          if (email != null && email.isNotEmpty) 'email': email,
+          if (otp != null) 'otp': otp,
         },
       );
-
-      if (response.statusCode != 201) {
-        throw const AuthException(AuthError.network);
-      }
+      return switch (response.statusCode) {
+        201 => RegistrationOutcome.created,
+        202 when otp == null => RegistrationOutcome.otpRequired,
+        _ => throw const AuthException(AuthError.invalidRegistration),
+      };
     } on DioException catch (error) {
-      if (error.response?.statusCode == 422) {
+      final status = error.response?.statusCode;
+      if (status == 422) {
         final data = error.response?.data;
-        final errors = data is Map ? data['errors'] : null;
-        final phoneErrors = errors is Map ? errors['phone'] : null;
-
+        final fields = data is Map ? data['errors'] : null;
+        final phoneErrors = fields is Map ? fields['phone'] : null;
+        final emailErrors = fields is Map ? fields['email'] : null;
         if (phoneErrors is List &&
             phoneErrors.contains('This phone number is already registered.')) {
           throw const AuthException(AuthError.phoneTaken);
         }
-
-        throw const AuthException(AuthError.invalidRegistration);
+        if (emailErrors is List &&
+            emailErrors.contains('This email is already registered.')) {
+          throw const AuthException(AuthError.emailTaken);
+        }
       }
-
-      throw const AuthException(AuthError.network);
+      throw _otpError(
+        error,
+        verifying: otp != null,
+        validationError: AuthError.invalidRegistration,
+      );
     }
+  }
+
+  @override
+  Future<void> forgotPassword(String phone) async {
+    try {
+      await _dio.post<void>('/api/forgot-password', data: {'phone': phone});
+    } on DioException catch (error) {
+      throw _otpError(error, validationError: AuthError.invalidPasswordReset);
+    }
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String phone,
+    required String otp,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    try {
+      await _dio.post<void>(
+        '/api/reset-password',
+        data: {
+          'phone': phone,
+          'otp': otp,
+          'password': password,
+          'password_confirmation': passwordConfirmation,
+        },
+      );
+    } on DioException catch (error) {
+      throw _otpError(
+        error,
+        verifying: true,
+        validationError: AuthError.invalidPasswordReset,
+      );
+    }
+  }
+
+  AuthException _otpError(
+    DioException error, {
+    required AuthError validationError,
+    bool verifying = false,
+  }) {
+    final response = error.response;
+    final status = response?.statusCode;
+    if (status == 429) {
+      final retryAfter = int.tryParse(
+        response?.headers.value('retry-after') ?? '',
+      );
+      return AuthException(
+        verifying ? AuthError.otpAttemptLimit : AuthError.otpRateLimited,
+        retryAfter: retryAfter != null && retryAfter > 0
+            ? Duration(seconds: retryAfter)
+            : null,
+      );
+    }
+    if (verifying && status == 410) {
+      return const AuthException(AuthError.expiredOtp);
+    }
+    if (status == 422 || status == 400 || (verifying && status == 401)) {
+      final data = response?.data;
+      final fields = data is Map ? data['errors'] : null;
+      if (verifying &&
+          (fields is! Map || fields.isEmpty || fields.containsKey('otp'))) {
+        return const AuthException(AuthError.invalidOtp);
+      }
+      return AuthException(validationError);
+    }
+    return const AuthException(AuthError.network);
   }
 }

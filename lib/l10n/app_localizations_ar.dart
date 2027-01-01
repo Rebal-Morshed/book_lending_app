@@ -100,4 +100,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get networkError => 'مشكلة في الاتصال، حاول مرة أخرى';
+
+  @override
+  String get optionalEmail => 'البريد الإلكتروني (اختياري)';
+
+  @override
+  String get invalidEmail => 'أدخل عنوان بريد إلكتروني صالحاً.';
+
+  @override
+  String get emailTaken => 'هذا البريد الإلكتروني مسجّل مسبقاً.';
+
+  @override
+  String get verifyEmail => 'تحقّق من بريدك الإلكتروني';
+
+  @override
+  String get otpEmailHint => 'تحقق من بريدك الإلكتروني للعثور على الرمز.';
+
+  @override
+  String get otpCode => 'رمز التحقق';
+
+  @override
+  String get otpSixDigits => 'أدخل الأرقام الستة.';
+
+  @override
+  String get verifyCode => 'تحقّق من الرمز';
+
+  @override
+  String get invalidOtp => 'الرمز مرفوض. تأكّد منه وحاول مرة أخرى.';
+
+  @override
+  String get expiredOtp => 'انتهت صلاحية الرمز. اطلب رمزاً جديداً.';
+
+  @override
+  String get otpAttemptLimit => 'وصلت إلى حدّ المحاولات. اطلب رمزاً جديداً.';
+
+  @override
+  String get otpRateLimited => 'انتظر قبل طلب رمز آخر.';
+
+  @override
+  String otpExpiresIn(String time) {
+    return 'تنتهي صلاحية الرمز خلال $time';
+  }
+
+  @override
+  String get resendCode => 'أعد إرسال الرمز';
+
+  @override
+  String resendIn(String time) {
+    return 'إعادة الإرسال بعد $time';
+  }
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get recoveryPhoneHint => 'أدخل رقم الموبايل المرتبط بحسابك.';
+
+  @override
+  String get sendCode => 'أرسل رمز التحقق';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get invalidPasswordReset => 'راجع البيانات وحاول مرة أخرى.';
+
+  @override
+  String get passwordResetSuccess =>
+      'تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.';
 }

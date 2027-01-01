@@ -6,6 +6,7 @@ import 'package:book_lending_app/core/constants/app_routes.dart';
 import 'package:book_lending_app/core/utils/validators.dart';
 import 'package:book_lending_app/features/auth/auth_error_text.dart';
 import 'package:book_lending_app/features/auth/providers/auth_provider.dart';
+import 'package:book_lending_app/features/auth/screens/forgot_password_screen.dart';
 import 'package:book_lending_app/features/auth/widgets/auth_form_layout.dart';
 import 'package:book_lending_app/l10n/app_localizations.dart';
 
@@ -42,6 +43,22 @@ class _LoginScreenState extends State<LoginScreen> {
     final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(authErrorText(l10n, auth.error))));
+  }
+
+  Future<void> _openRecovery() async {
+    final reset = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (context) =>
+            ForgotPasswordScreen(initialPhone: _phoneController.text.trim()),
+      ),
+    );
+    if (!mounted || reset != true) return;
+
+    _passwordController.clear();
+    final l10n = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.passwordResetSuccess)));
   }
 
   @override
@@ -87,7 +104,11 @@ class _LoginScreenState extends State<LoginScreen> {
               validator: (value) =>
                   value == null || value.isEmpty ? l10n.fieldRequired : null,
             ),
-            const SizedBox(height: 24),
+            TextButton(
+              onPressed: isLoading ? null : _openRecovery,
+              child: Text(l10n.forgotPassword),
+            ),
+            const SizedBox(height: 12),
             AuthSubmitButton(
               label: l10n.login,
               isLoading: isLoading,
